@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarah Silva</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --accent-color: #2b547e;
+      --border-color: #e5e7eb;
+      --bg-subtle: #f9fafb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .site-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* Profile Header */
+    .hero {
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+      color: var(--text-main);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--accent-color);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-org {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 4.5rem;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Experience & Education Items */
+    .entry {
+      margin-bottom: 1.75rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .entry-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .entry-date {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .entry-org {
+      font-size: 0.96rem;
+      color: var(--accent-color);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .entry ul {
+      padding-left: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .entry li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Skills */
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skills-list li {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Empty Placeholders (Projects / Interests) */
+    .placeholder-note {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-list {
+      list-style: none;
+    }
+
+    .contact-list li {
+      margin-bottom: 0.5rem;
+      font-size: 0.98rem;
+    }
+
+    .contact-list a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .entry-header {
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      nav ul {
+        gap: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="site-title">Sarah Silva</a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Profile Header -->
+    <div class="hero">
+      <div class="hero-info">
+        <h1>Sarah Silva</h1>
+        <p class="hero-subtitle">Inventory and Production Control Manager</p>
+        <p class="hero-org">Globus Medical — Methuen, MA</p>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        A dedicated manager who works to ensure tasks are completed in an effective time sensitive manner. Adapted to working with individuals in a team oriented manner to maximize efficiency and provide a positive work atmosphere. Demonstrated ability to effectively manage multiple responsibilities simultaneously while maintaining strong attention to detail.
+      </p>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Inventory and Production Control Manager</span>
+          <span class="entry-date">Jan 2026 – Current</span>
+        </div>
+        <div class="entry-org">Globus Medical — Methuen, MA</div>
+        <ul>
+          <li>Use 6S organization system within warehouse to create a lean work environment</li>
+          <li>Ensure procedures are being followed for obtaining inventory</li>
+          <li>Coach and teach my team to advance</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Inventory and Production Control Supervisor</span>
+          <span class="entry-date">July 2024 – Dec 2025</span>
+        </div>
+        <div class="entry-org">Globus Medical — Methuen, MA</div>
+        <ul>
+          <li>Problem solved to optimize space in the warehouse</li>
+          <li>Emended and fixed any inventory mistakes</li>
+          <li>Lead a team of 10 plus people to keep a clean, organized, and safe work environment</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Inventory and Production Control Coordinator</span>
+          <span class="entry-date">Jan 2023 – July 2023</span>
+        </div>
+        <div class="entry-org">Globus Medical — Methuen, MA</div>
+        <ul>
+          <li>Closed production orders to support manufacturing</li>
+          <li>Corrected picking lists from manufacturing</li>
+          <li>Made sure correct batches of inventory was being used</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Shipping and Receiving Clerk</span>
+          <span class="entry-date">Feb 2022 – Dec 2022</span>
+        </div>
+        <div class="entry-org">Globus Medical — Methuen, MA</div>
+        <ul>
+          <li>Prepped and packed Robots for shipment</li>
+          <li>Received parts in from FedEx, UPS, and freight companies</li>
+          <li>Shipped via FedEx Express to Hospitals and Field Engineers</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Group Leader of Stockroom</span>
+          <span class="entry-date">March 2020 – Feb 2022</span>
+        </div>
+        <div class="entry-org">Accutronics, Inc — Chelmsford, MA</div>
+        <ul>
+          <li>Assigned Job tasks to employees to complete</li>
+          <li>Tracked what job task needed to be done</li>
+          <li>Kept track of inventory and shortages</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Hostess / Takeout / Server / Line Cook</span>
+          <span class="entry-date">2015 – March 2020</span>
+        </div>
+        <div class="entry-org">Good Thymes Family Restaurant — Lowell, MA</div>
+        <ul>
+          <li>Worked the front of the house seating guests</li>
+          <li>Waited and served guests</li>
+          <li>Washed dishes, worked the line cooking food</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="placeholder-note">No projects listed yet.</p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>Microsoft Office</li>
+        <li>Forklift Certified</li>
+        <li>Dangerous Goods Certified</li>
+        <li>Pallet Jack Certified</li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Associate of Science, Business Management</span>
+          <span class="entry-date">Graduated: May 2026</span>
+        </div>
+        <div class="entry-org">Northern Essex Community College — Haverhill, MA</div>
+      </div>
+    </section>
+
+    <!-- Interests -->
+    <section id="interests">
+      <h2>Interests</h2>
+      <p class="placeholder-note">No interests or hobbies listed yet.</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li><strong>Email:</strong> <a href="mailto:silva.sarah1999@gmail.com">silva.sarah1999@gmail.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Sarah Silva
+  </footer>
+
+</body>
+</html>
